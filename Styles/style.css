@@ -63,8 +63,9 @@ main {
 }
 @media (max-width: 600px) {
     .main-video {
-        height: auto;            /* отменяет высоту для компьютера */
-        aspect-ratio: 1 / 1;     /* квадрат: высота равна ширине */
+        width: 100%;           /* на всю ширину */
+        height: auto;          /* высота по пропорциям самого видео */
+        aspect-ratio: auto;    /* отменяет соотношение из основных стилей */
     }
 }
 .video-overlay {

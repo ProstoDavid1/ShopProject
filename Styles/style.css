@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+    font-family: "Jost", sans-serif;        /* основной текст */
+}
+.asimovian-regular {
+  font-family: "Asimovian", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+nav {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+    height: 70px;
+    width: 93%;
+    padding: 0 25px;
+
+}
+ 
+
+/*
+p:hover{
+    
+}
+*/
+.header{
+    background-color: #000000;
+    z-index: 1000;
+    height: 90px;
+}
+main {
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрує ваш майбутній контент по вертикалі */
+}
+
+.main-video {
+    position: relative;
+    width: 100%;
+    height: 89vh;        /* ← меняй высоту только здесь */
+    overflow: hidden;
+}
+
+.main-video video {
+    display: block;
+    width: 100%;
+    height: 100%;        /* всегда по высоте обёртки */
+    object-fit: cover;
+}
+@media (max-width: 600px) {
+    .main-video {
+        height: auto;            /* отменяет высоту для компьютера */
+        aspect-ratio: 1 / 1;     /* квадрат: высота равна ширине */
+    }
+}
+.video-overlay {
+    position: absolute;         /* текст поверх видео */
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #ffffff;
+    text-align: center;
+}
+/* Стилізуємо footer у стилі вашої навігації */
+/* ========== ФУТЕР: компьютер ========== */
+.footer {
+    display: flex;
+    flex-wrap: wrap;                  /* колонки переносятся, если не влезают */
+    justify-content: space-between;   /* расставляет по ширине */
+    align-items: flex-start;          /* заголовки на одном уровне */
+    gap: 30px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 70px 25px;               /* вместо height: 400px */
+    font-size: 14px;
+}
+
+.footer > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;          /* линия остаётся по ширине слова */
+    gap: 10px;
+}
+
+/* ========== ФУТЕР: телефон ========== */
+@media (max-width: 600px) {
+    .footer {
+        width: 100%;
+        padding: 40px 20px;
+        row-gap: 35px;                /* расстояние между рядами */
+    }
+
+    .footer > div {
+        flex: 1 1 calc(50% - 15px);   /* две колонки в ряд */
+        align-items: center;
+        gap: 14px;                    /* чтобы удобнее нажимать пальцем */
+    }
+}
+.footer div h3{
+    color: rgba(221, 218, 218, 0.5);
+}
+.footer div a{
+    color: rgba(255, 255, 255, 0.866);
+    text-decoration: none;
+}
+.footer div a {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Ссылка в обычном состоянии */
+.footer div a {
+    position: relative;                  /* чтобы линия крепилась к ссылке, не удаляй */
+    display: inline-block;               /* нужно, чтобы работал подъём (transform) */
+    width: fit-content;                  /* линия по ширине текста */
+    color: rgba(255, 255, 255, 0.6);     /* цвет текста, 0.6 это прозрачность */
+    text-decoration: none;               /* убирает обычное подчёркивание */
+    transition: color 0.3s ease, transform 0.3s ease;  /* плавность текста */
+}
+.footer div a {
+    display: inline-flex;
+    align-items: center;    /* значок и текст на одной оси */
+    gap: 5px;               /* расстояние между ними */
+}
+
+/* Сама линия */
+.footer div a::after {
+    content: "";                         /* без этого линии не будет */
+    position: absolute;
+    left: 0;
+    bottom: -4px;                        /* расстояние от текста */
+    width: 100%;                         /* длина линии */
+    height: 2px;                         /* толщина */
+    border-radius: 2px;                  /* скругление краёв */
+    background: linear-gradient(90deg,
+        #ffffff,                         /* голубой */
+        #000000,                         /* фиолетовый */
+        #ffffff                         /* розовый */
+    );                        /* снова голубой, чтобы не было шва */
+    background-size: 200% 100%;          /* без этого перелив не работает */
+    transform: scaleX(0);                /* 0 = линия скрыта */
+    transform-origin: right;             /* куда уезжает */
+    transition: transform 0.2s cubic-bezier(0.65, 0, 0.35, 1);  /* скорость выезда */
+    animation: line-flow 1s linear infinite;  /* скорость перелива */
+}
+
+/* Текст при наведении (и при выборе клавишей Tab) */
+.footer div a:hover,
+.footer div a:focus-visible {
+    color: rgba(255, 255, 255, 1);       /* цвет при наведении */
+    transform: translateY(-2px);         /* подъём вверх */
+}
+
+/* Линия при наведении */
+.footer div a:hover::after,
+.footer div a:focus-visible::after {
+    transform: scaleX(1);                /* 1 = линия во всю длину */
+    transform-origin: left;              /* откуда выезжает */
+}
+
+/* Движение градиента */
+@keyframes line-flow {
+    to {
+        background-position: -200% 0;    /* без минуса перелив пойдёт в другую сторону */
+    }
+}
+
+.header{
+    top:0;
+    position: sticky;
+}

@@ -293,6 +293,7 @@ main {
     padding: 0 16px;
   }
   .logo{
+    height: 50px; /* уменьшаем логотип на телефоне */
     position: static; /* логотип не перекрывает кнопки */
     transform: none;
   }

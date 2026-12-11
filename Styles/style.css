@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
 }
 body {
     min-height: 100vh;
@@ -17,27 +18,117 @@ body {
 }
 
 nav {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 auto;
-    height: 70px;
-    width: 93%;
-    padding: 0 25px;
-
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box; /* padding входит в 93% */
+  margin: 0 auto;
+  height: 70px;
+  width: 93%;
+  padding: 0 25px;
+  font-size: 14px;
+  letter-spacing: 0.7px;
 }
- 
 
+.logo {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  left: 50%;
+  top: 50%; /* ровно по центру */
+  transform: translate(-50%, -50%);
+}
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-buttons a {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding: 8px 18px;
+  border: .6px solid #ffffff;
+  border-radius: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+
+.nav-buttons a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.nav-buttons a:hover {
+  color: #000000;
+}
+
+.nav-buttons a:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-cart a {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;      /* чтобы работали overflow и скругление */
+  align-items: center;
+  overflow: hidden;
+  padding: 8px 18px;
+  border: .01px solid #ffffff;
+  border-radius: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+
+/* белая заливка, изначально скрыта */
+.nav-cart a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;  /* уходит вниз */
+  transition: transform 0.4s ease;
+}
+
+.nav-cart a:hover {
+  color: #000000;
+}
+
+.nav-cart a:hover::before {
+  transform: scaleY(1);
+  transform-origin: top;     /* появляется сверху */
+}
+
+.nav-cart a svg {
+    margin-left: 7px;
+  vertical-align: middle;
+  fill: currentColor;        /* значок чернеет вместе с текстом */
+}
 /*
 p:hover{
     
 }
 */
-.header{
-    background-color: #000000;
-    z-index: 1000;
-    height: 90px;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 70px;
+  display: flex;
+  align-items: center; /* центрирует nav по Y */
+  background-color: #000000;
 }
 main {
     flex: 1;
@@ -51,11 +142,17 @@ main {
 .main-video {
     position: relative;
     width: 100%;
-    height: 89vh;        /* ← меняй высоту только здесь */
+    height: 92vh;        /* ← меняй высоту только здесь */
     overflow: hidden;
 }
 
 .main-video video {
+    display: block;
+    width: 100%;
+    height: 100%;        /* всегда по высоте обёртки */
+    object-fit: cover;
+}
+.main-video img {
     display: block;
     width: 100%;
     height: 100%;        /* всегда по высоте обёртки */
@@ -186,8 +283,73 @@ main {
         background-position: -200% 0;    /* без минуса перелив пойдёт в другую сторону */
     }
 }
+.burger {
+  display: none; /* на компьютере не видно */
+}
 
-.header{
-    top:0;
-    position: sticky;
+@media (max-width: 768px) {
+  nav {
+    width: 100%;
+    padding: 0 16px;
+  }
+  .logo{
+    position: static; /* логотип не перекрывает кнопки */
+    transform: none;
+  }
+  
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .burger span {
+    height: 2px;
+    background: #ffffff;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  /* полоски превращаются в крестик */
+  .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .burger.open span:nth-child(2) { opacity: 0; }
+  .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* выпадающее меню, сначала спрятано */
+  .nav-buttons {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 20px;
+    background: #000000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .nav-buttons.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-buttons a {
+    text-align: center;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    justify-content: flex-start; /* видео сразу под шапкой */
+  }
 }
